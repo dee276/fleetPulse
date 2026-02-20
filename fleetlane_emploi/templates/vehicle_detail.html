@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Vehicle: {{ vehicle.plate_number }}</h1>
+<p><strong>{{ vehicle.make }} {{ vehicle.model }}</strong> ({{ vehicle.year }})</p>
+<p>Odometer: {{ vehicle.odometer_km }} km</p>
+
+<hr>
+
+<h2>Add Trip</h2>
+<form method="post" action="{{ url_for('add_trip', vehicle_id=vehicle.id) }}">
+  <input type="date" name="trip_date" required>
+  <input type="number" step="0.01" name="distance_km" placeholder="Distance (km)" required>
+  <input type="number" step="0.01" name="fuel_cost" placeholder="Fuel cost ($)">
+  <button type="submit">Add Trip</button>
+</form>
+
+<hr>
+
+<h2>Trips</h2>
+<table border="1" cellpadding="8" cellspacing="0" width="100%">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Distance (km)</th>
+      <th>Fuel Cost ($)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in trips %}
+    <tr>
+      <td>{{ t.trip_date }}</td>
+      <td>{{ "%.2f"|format(t.distance_km) }}</td>
+      <td>{{ "%.2f"|format(t.fuel_cost) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" style="text-align:center;">No trips yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<br>
+<a href="{{ url_for('vehicles') }}">← Back to Vehicles</a>
+
+{% endblock %}

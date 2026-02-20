@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>FleetPulse</h1>
+<p style="max-width: 750px;">
+  FleetPulse est un mini projet web (Flask + SQLAlchemy + HTML/CSS/JS) qui simule une plateforme de gestion de flotte :
+  véhicules, trajets, coûts et alertes de maintenance.
+</p>
+
+<div id="summary-card" style="border:1px solid #ddd; border-radius:10px; padding:14px; margin:16px 0;">
+  <h3 style="margin-top:0;">Live Summary</h3>
+
+  <div id="summary-loading">Loading…</div>
+
+  <div id="summary-content" style="display:none;">
+    <ul style="margin:0; padding-left:18px;">
+      <li><strong>Vehicles:</strong> <span id="s-vehicles">0</span></li>
+      <li><strong>Trips:</strong> <span id="s-trips">0</span></li>
+      <li><strong>Total km:</strong> <span id="s-km">0</span></li>
+      <li><strong>Total fuel cost:</strong> $<span id="s-fuel">0</span></li>
+      <li><strong>Cost / km:</strong> $<span id="s-cpk">0</span></li>
+    </ul>
+
+    <button id="refresh-summary" type="button" style="margin-top:10px;">Refresh</button>
+  </div>
+
+  <div id="summary-error" style="display:none; color:#b00020; margin-top:8px;"></div>
+</div>
+
+
+<div style="display:flex; gap:16px; flex-wrap:wrap; margin:16px 0;">
+  <div style="border:1px solid #ddd; border-radius:10px; padding:14px; min-width:240px;">
+    <h3 style="margin-top:0;">Quick Links</h3>
+    <ul style="margin:0; padding-left:18px;">
+      <li><a href="{{ url_for('vehicles') }}">Vehicles</a></li>
+    </ul>
+  </div>
+
+  <div style="border:1px solid #ddd; border-radius:10px; padding:14px; min-width:240px;">
+    <h3 style="margin-top:0;">Project Status</h3>
+    <ul style="margin:0; padding-left:18px;">
+      <li>✅ Vehicles (CRUD)</li>
+      <li>✅ Trips (Create + list per vehicle)</li>
+      <li>🟡 Analytics (next)</li>
+      <li>🟡 Maintenance alerts (next)</li>
+    </ul>
+  </div>
+
+  <div style="border:1px solid #ddd; border-radius:10px; padding:14px; min-width:240px;">
+    <h3 style="margin-top:0;">Tech Stack</h3>
+    <ul style="margin:0; padding-left:18px;">
+      <li>Backend: Flask</li>
+      <li>ORM: SQLAlchemy</li>
+      <li>DB (dev): SQLite</li>
+      <li>Frontend: HTML/CSS/JS</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Distance totale par véhicule</h2>
+<p>Graphique calculé à partir des trips enregistrés.</p>
+
+<div style="border:1px solid #ddd; border-radius:10px; padding:14px; margin:16px 0;">
+  <canvas id="distanceChart" height="120"></canvas>
+  <div id="distanceChartError" style="display:none; color:#b00020; margin-top:8px;"></div>
+</div>
+
+
+<hr>
+
+
+{% endblock %}
